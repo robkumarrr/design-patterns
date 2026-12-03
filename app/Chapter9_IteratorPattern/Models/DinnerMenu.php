@@ -4,7 +4,7 @@ namespace App\Chapter9_IteratorPattern\Models;
 
 use App\Chapter9_IteratorPattern\Interfaces\IIterator;
 use App\Chapter9_IteratorPattern\Interfaces\Menu;
-use DinnerMenuIterator;
+use App\Chapter9_IteratorPattern\Iterators\DinnerMenuIterator;
 use Illuminate\Support\Collection;
 
 class DinnerMenu implements Menu
