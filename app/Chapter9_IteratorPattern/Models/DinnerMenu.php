@@ -25,7 +25,5 @@ class DinnerMenu implements Menu
     function createIterator(): IIterator
     {
         return new DinnerMenuIterator($this->items);
-        // TODO: Implement createIterator() method.
-        // return new DinerMenuIterator();
     }
 }
