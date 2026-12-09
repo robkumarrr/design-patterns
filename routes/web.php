@@ -9,6 +9,7 @@ use App\Chapter6_CommandPattern\Controllers\RemoteController;
 use App\Chapter7_AdapterPattern\Controllers\AdapterController;
 use App\Chapter7_FacadePattern\Controllers\FacadeController;
 use App\Chapter8_TemplatePattern\Controllers\TemplateController;
+use App\Chapter9_IteratorPattern\Controllers\IteratorController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -61,5 +62,10 @@ Route::prefix('facade')->name('facade.')->controller(FacadeController::class)->g
 
 // Chapter 8: Template Pattern
 Route::prefix('template')->name('template.')->controller(TemplateController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+});
+
+// Chapter 9: Iterator Pattern
+Route::prefix('iterator')->name('iterator.')->controller(IteratorController::class)->group(function () {
     Route::get('/', 'index')->name('index');
 });
