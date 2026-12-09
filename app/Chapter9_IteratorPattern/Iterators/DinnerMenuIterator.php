@@ -10,21 +10,22 @@ class DinnerMenuIterator implements IIterator
 {
     private int $position;
 
-    public function __construct(Collection $items)
+    public function __construct(private Collection $items)
     {
         $this->position = 0;
-        $this->items = $items;
     }
 
     function hasNext(): bool
     {
-        $this->position++;
         return $this->position < count($this->items);
     }
 
     function next(): MenuItem
     {
-        return $this->items[$this->position];
+        $item = $this->items[$this->position];
+        $this->position++;
+
+        return $item;
     }
 
 }
