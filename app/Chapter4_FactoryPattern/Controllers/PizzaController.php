@@ -8,19 +8,17 @@ use App\Http\Controllers\Controller;
 
 class PizzaController extends Controller
 {
-    public function index(): void
+    public function index()
     {
-
         $pizzaPizzaStore = new PizzaPizzaPizzaStore();
         $pizzaPizzaPizzaStore = new PizzaPizzaPizzaPizzaStore();
 
-        $pizza = $pizzaPizzaStore->orderPizza('pepperoni');
+        $output = '<b>Bob ordered a pepperoni pizza:</b><br>';
+        $output .= $pizzaPizzaStore->orderPizza('pepperoni');
 
-        echo "Bob ordered a {$pizza->getName()} <br>";
+        $output .= '<br><b>Ted ordered a cheese pizza:</b><br>';
+        $output .= $pizzaPizzaPizzaStore->orderPizza('cheese');
 
-        $pizza = $pizzaPizzaPizzaStore->orderPizza('cheese');
-
-        echo "Ted ordered a {$pizza->getName()}";
-
+        return response($output);
     }
 }
