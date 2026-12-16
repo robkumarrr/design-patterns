@@ -139,6 +139,10 @@ When adding a new Design Pattern, follow the modular structure used in previous 
    });
    ```
 
+### Output Standards
+
+Classes and controllers **return** their output; they never `echo` it. Pattern methods return strings (or data), the caller joins them up, and the controller ends with `return response(...)`, `return view(...)` or `return response()->json(...)`. Don't use `echo`, `print` or output buffering (`ob_start()` / `ob_get_clean()`). Returning keeps everything flowing through Laravel's response, and makes each method easy to test. See Chapter 8 (`/template`) for the reference style.
+
 ### Documentation Standards
 
 Clear documentation is the most important part of an educational repository. 
