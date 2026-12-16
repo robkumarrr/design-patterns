@@ -7,18 +7,18 @@ namespace App\Chapter7_FacadePattern\Models;
  */
 class Projector
 {
-    public function on(): void
+    public function on(): string
     {
-        echo "Projector on<br>";
+        return "Projector on<br>";
     }
 
-    public function wideScreenMode(): void
+    public function wideScreenMode(): string
     {
-        echo "Projector in widescreen mode (16x9 aspect ratio)<br>";
+        return "Projector in widescreen mode (16x9 aspect ratio)<br>";
     }
 
-    public function off(): void
+    public function off(): string
     {
-        echo "Projector off<br>";
+        return "Projector off<br>";
     }
 }

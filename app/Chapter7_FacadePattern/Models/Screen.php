@@ -7,13 +7,13 @@ namespace App\Chapter7_FacadePattern\Models;
  */
 class Screen
 {
-    public function down(): void
+    public function down(): string
     {
-        echo "Theater screen going down<br>";
+        return "Theater screen going down<br>";
     }
 
-    public function up(): void
+    public function up(): string
     {
-        echo "Theater screen going up<br>";
+        return "Theater screen going up<br>";
     }
 }

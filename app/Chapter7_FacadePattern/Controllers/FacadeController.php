@@ -26,16 +26,13 @@ class FacadeController extends Controller
             new PopcornPopper(),
         );
 
-        // Output buffering to capture the echo statements for our demonstration
-        ob_start();
-
         // Client: two calls instead of a dozen, and it only knows about the facade.
-        echo '<b>Movie night:</b><br>';
-        $homeTheater->watchMovie('Raiders of the Lost Ark');
+        $output = '<b>Movie night:</b><br>';
+        $output .= $homeTheater->watchMovie('Raiders of the Lost Ark');
 
-        echo '<br><b>Movie over:</b><br>';
-        $homeTheater->endMovie();
+        $output .= '<br><b>Movie over:</b><br>';
+        $output .= $homeTheater->endMovie();
 
-        return response(ob_get_clean());
+        return response($output);
     }
 }

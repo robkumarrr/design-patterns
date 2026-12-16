@@ -27,32 +27,36 @@ class HomeTheaterFacade
     ) {
     }
 
-    public function watchMovie(string $movie): void
+    public function watchMovie(string $movie): string
     {
-        echo "<i>Get ready to watch a movie...</i><br>";
-        $this->popper->on();
-        $this->popper->pop();
-        $this->lights->dim(10);
-        $this->screen->down();
-        $this->projector->on();
-        $this->projector->wideScreenMode();
-        $this->amp->on();
-        $this->amp->setStreamingPlayer($this->player);
-        $this->amp->setSurroundSound();
-        $this->amp->setVolume(5);
-        $this->player->on();
-        $this->player->play($movie);
+        $output = "<i>Get ready to watch a movie...</i><br>";
+        $output .= $this->popper->on();
+        $output .= $this->popper->pop();
+        $output .= $this->lights->dim(10);
+        $output .= $this->screen->down();
+        $output .= $this->projector->on();
+        $output .= $this->projector->wideScreenMode();
+        $output .= $this->amp->on();
+        $output .= $this->amp->setStreamingPlayer($this->player);
+        $output .= $this->amp->setSurroundSound();
+        $output .= $this->amp->setVolume(5);
+        $output .= $this->player->on();
+        $output .= $this->player->play($movie);
+
+        return $output;
     }
 
-    public function endMovie(): void
+    public function endMovie(): string
     {
-        echo "<i>Shutting movie theater down...</i><br>";
-        $this->popper->off();
-        $this->lights->on();
-        $this->screen->up();
-        $this->projector->off();
-        $this->amp->off();
-        $this->player->stop();
-        $this->player->off();
+        $output = "<i>Shutting movie theater down...</i><br>";
+        $output .= $this->popper->off();
+        $output .= $this->lights->on();
+        $output .= $this->screen->up();
+        $output .= $this->projector->off();
+        $output .= $this->amp->off();
+        $output .= $this->player->stop();
+        $output .= $this->player->off();
+
+        return $output;
     }
 }
