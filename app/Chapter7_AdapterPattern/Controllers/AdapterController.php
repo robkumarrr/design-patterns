@@ -18,28 +18,24 @@ class AdapterController extends Controller
 
         $turkeyAdapter = new TurkeyAdapter($wildTurkey);
 
-        // Output buffering to capture the echo statements for our demonstration
-        ob_start();
+        $output = '<b>The Turkey says:</b><br>';
+        $output .= $wildTurkey->gobble();
+        $output .= $wildTurkey->fly();
 
-        echo '<b>The Turkey says:</b><br>';
-        $wildTurkey->gobble();
-        $wildTurkey->fly();
+        $output .= '<br><b>The Duck says:</b><br>';
+        $output .= $this->testDuck($mallardDuck);
 
-        echo '<br><b>The Duck says:</b><br>';
-        $this->testDuck($mallardDuck);
+        $output .= '<br><b>The TurkeyAdapter says:</b><br>';
+        $output .= $this->testDuck($turkeyAdapter);
 
-        echo '<br><b>The TurkeyAdapter says:</b><br>';
-        $this->testDuck($turkeyAdapter);
-
-        return response(ob_get_clean());
+        return response($output);
     }
 
     /**
      * Client: only knows about IDuck, so it can't tell the adapter apart from a real duck.
      */
-    protected function testDuck(IDuck $duck): void
+    protected function testDuck(IDuck $duck): string
     {
-        $duck->quack();
-        $duck->fly();
+        return $duck->quack().$duck->fly();
     }
 }

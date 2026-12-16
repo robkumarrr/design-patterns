@@ -6,13 +6,13 @@ use App\Chapter7_AdapterPattern\Interfaces\IDuck;
 
 class MallardDuck implements IDuck
 {
-    public function quack(): void
+    public function quack(): string
     {
-        echo "Quack Quack<br>";
+        return 'Quack Quack<br>';
     }
 
-    public function fly(): void
+    public function fly(): string
     {
-        echo "Flap<br>";
+        return 'Flap<br>';
     }
 }

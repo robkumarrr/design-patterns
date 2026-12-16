@@ -6,13 +6,13 @@ use App\Chapter7_AdapterPattern\Interfaces\ITurkey;
 
 class WildTurkey implements ITurkey
 {
-    public function gobble(): void
+    public function gobble(): string
     {
-        echo "Gobble Gobble<br>";
+        return 'Gobble Gobble<br>';
     }
 
-    public function fly(): void
+    public function fly(): string
     {
-        echo "Flap weakly<br>";
+        return 'Flap weakly<br>';
     }
 }
