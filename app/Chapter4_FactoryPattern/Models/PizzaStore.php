@@ -2,19 +2,27 @@
 
 namespace App\Chapter4_FactoryPattern\Models;
 
+/**
+ * Creator: orderPizza() runs the same steps for every pizza, and the
+ * factory method createPizza() lets each store decide which pizza to make.
+ */
 abstract class PizzaStore
 {
-    public function orderPizza(string $type): Pizza {
+    /**
+     * Returns the full order, step by step, as a string.
+     */
+    public function orderPizza(string $type): string
+    {
         $pizza = $this->createPizza($type);
 
-        $pizza->prepare();
-        $pizza->bake();
-        $pizza->cut();
-        $pizza->box();
+        $output = $pizza->prepare();
+        $output .= $pizza->bake();
+        $output .= $pizza->cut();
+        $output .= $pizza->box();
+        $output .= "{$pizza->getName()} is ready!<br>";
 
-        return $pizza;
+        return $output;
     }
 
     abstract public function createPizza($type): Pizza;
-
 }

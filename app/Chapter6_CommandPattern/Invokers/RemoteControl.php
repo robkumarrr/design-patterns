@@ -37,22 +37,23 @@ class RemoteControl
         $this->offCommands[$slot] = $offCommand;
     }
 
-    public function onButtonWasPushed(int $slot): void
+    public function onButtonWasPushed(int $slot): string
     {
-        $this->onCommands[$slot]->execute();
         $this->undoCommand = $this->onCommands[$slot];
+
+        return $this->onCommands[$slot]->execute();
     }
 
-    public function offButtonWasPushed(int $slot): void
+    public function offButtonWasPushed(int $slot): string
     {
-        $this->offCommands[$slot]->execute();
         $this->undoCommand = $this->offCommands[$slot];
+
+        return $this->offCommands[$slot]->execute();
     }
 
-    public function undoButtonWasPushed(): void
+    public function undoButtonWasPushed(): string
     {
-        echo "<i>-- Undoing last action --</i><br>";
-        $this->undoCommand->undo();
+        return '<i>-- Undoing last action --</i><br>'.$this->undoCommand->undo();
     }
 
     public function __toString(): string

@@ -14,18 +14,22 @@ class TurkeyAdapter implements IDuck
     {
     }
 
-    public function quack(): void
+    public function quack(): string
     {
-        $this->turkey->gobble();
+        return $this->turkey->gobble();
     }
 
     /**
      * Turkeys only fly short distances, so fly five times to keep up with a duck.
      */
-    public function fly(): void
+    public function fly(): string
     {
+        $output = '';
+
         for ($i = 0; $i < 5; $i++) {
-            $this->turkey->fly();
+            $output .= $this->turkey->fly();
         }
+
+        return $output;
     }
 }

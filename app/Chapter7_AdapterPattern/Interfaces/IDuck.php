@@ -7,7 +7,7 @@ namespace App\Chapter7_AdapterPattern\Interfaces;
  */
 interface IDuck
 {
-    public function quack(): void;
+    public function quack(): string;
 
-    public function fly(): void;
+    public function fly(): string;
 }

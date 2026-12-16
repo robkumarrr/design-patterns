@@ -38,36 +38,31 @@ class RemoteController extends Controller
         $remoteControl->setCommand(1, $kitchenLightOn, $kitchenLightOff);
         $remoteControl->setCommand(2, $stereoOnWithCD, $stereoOff);
 
-        // Output buffering to capture the echo statements for our demonstration
-        ob_start();
+        $output = '<h3>Remote Configuration:</h3>';
+        $output .= $remoteControl;
 
-        echo "<h3>Remote Configuration:</h3>";
-        echo $remoteControl;
+        $output .= '<br><h3>Testing Buttons:</h3>';
 
-        echo "<br><h3>Testing Buttons:</h3>";
-        
-        echo "<b>Pushing Slot 0 (Living Room Light ON):</b><br>";
-        $remoteControl->onButtonWasPushed(0);
-        
-        echo "<br><b>Pushing Slot 0 (Living Room Light OFF):</b><br>";
-        $remoteControl->offButtonWasPushed(0);
-        
-        echo "<br><b>Pushing UNDO:</b><br>";
-        $remoteControl->undoButtonWasPushed();
-        
-        echo "<br><b>Pushing Slot 1 (Kitchen Light ON):</b><br>";
-        $remoteControl->onButtonWasPushed(1);
-        
-        echo "<br><b>Pushing Slot 2 (Stereo ON with CD):</b><br>";
-        $remoteControl->onButtonWasPushed(2);
-        
-        echo "<br><b>Pushing UNDO:</b><br>";
-        $remoteControl->undoButtonWasPushed();
+        $output .= '<b>Pushing Slot 0 (Living Room Light ON):</b><br>';
+        $output .= $remoteControl->onButtonWasPushed(0);
 
-        echo "<br><b>Pushing Empty Slot (Slot 3 ON):</b><br>";
-        $remoteControl->onButtonWasPushed(3); // Should use NoCommand
+        $output .= '<br><b>Pushing Slot 0 (Living Room Light OFF):</b><br>';
+        $output .= $remoteControl->offButtonWasPushed(0);
 
-        $output = ob_get_clean();
+        $output .= '<br><b>Pushing UNDO:</b><br>';
+        $output .= $remoteControl->undoButtonWasPushed();
+
+        $output .= '<br><b>Pushing Slot 1 (Kitchen Light ON):</b><br>';
+        $output .= $remoteControl->onButtonWasPushed(1);
+
+        $output .= '<br><b>Pushing Slot 2 (Stereo ON with CD):</b><br>';
+        $output .= $remoteControl->onButtonWasPushed(2);
+
+        $output .= '<br><b>Pushing UNDO:</b><br>';
+        $output .= $remoteControl->undoButtonWasPushed();
+
+        $output .= '<br><b>Pushing Empty Slot (Slot 3 ON):</b><br>';
+        $output .= $remoteControl->onButtonWasPushed(3); // Should use NoCommand
 
         return response($output);
     }

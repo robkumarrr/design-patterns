@@ -7,28 +7,28 @@ namespace App\Chapter7_FacadePattern\Models;
  */
 class Amplifier
 {
-    public function on(): void
+    public function on(): string
     {
-        echo "Amplifier on<br>";
+        return "Amplifier on<br>";
     }
 
-    public function setStreamingPlayer(StreamingPlayer $player): void
+    public function setStreamingPlayer(StreamingPlayer $player): string
     {
-        echo "Amplifier setting input to {$player->name}<br>";
+        return "Amplifier setting input to {$player->name}<br>";
     }
 
-    public function setSurroundSound(): void
+    public function setSurroundSound(): string
     {
-        echo "Amplifier surround sound on (5 speakers, 1 subwoofer)<br>";
+        return "Amplifier surround sound on (5 speakers, 1 subwoofer)<br>";
     }
 
-    public function setVolume(int $level): void
+    public function setVolume(int $level): string
     {
-        echo "Amplifier setting volume to {$level}<br>";
+        return "Amplifier setting volume to {$level}<br>";
     }
 
-    public function off(): void
+    public function off(): string
     {
-        echo "Amplifier off<br>";
+        return "Amplifier off<br>";
     }
 }

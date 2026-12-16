@@ -10,6 +10,13 @@ use App\Chapter6_CommandPattern\Interfaces\Command;
  */
 class NoCommand implements Command
 {
-    public function execute(): void {}
-    public function undo(): void {}
+    public function execute(): string
+    {
+        return '';
+    }
+
+    public function undo(): string
+    {
+        return '';
+    }
 }

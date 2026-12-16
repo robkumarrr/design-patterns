@@ -7,13 +7,13 @@ namespace App\Chapter7_FacadePattern\Models;
  */
 class TheaterLights
 {
-    public function dim(int $level): void
+    public function dim(int $level): string
     {
-        echo "Theater ceiling lights dimming to {$level}%<br>";
+        return "Theater ceiling lights dimming to {$level}%<br>";
     }
 
-    public function on(): void
+    public function on(): string
     {
-        echo "Theater ceiling lights on<br>";
+        return "Theater ceiling lights on<br>";
     }
 }

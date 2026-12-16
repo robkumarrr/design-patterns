@@ -7,18 +7,18 @@ namespace App\Chapter7_FacadePattern\Models;
  */
 class PopcornPopper
 {
-    public function on(): void
+    public function on(): string
     {
-        echo "Popcorn popper on<br>";
+        return "Popcorn popper on<br>";
     }
 
-    public function pop(): void
+    public function pop(): string
     {
-        echo "Popcorn popper popping popcorn!<br>";
+        return "Popcorn popper popping popcorn!<br>";
     }
 
-    public function off(): void
+    public function off(): string
     {
-        echo "Popcorn popper off<br>";
+        return "Popcorn popper off<br>";
     }
 }

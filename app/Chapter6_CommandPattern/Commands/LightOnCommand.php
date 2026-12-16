@@ -14,13 +14,13 @@ class LightOnCommand implements Command
         $this->light = $light;
     }
 
-    public function execute(): void
+    public function execute(): string
     {
-        $this->light->on();
+        return $this->light->on();
     }
 
-    public function undo(): void
+    public function undo(): string
     {
-        $this->light->off();
+        return $this->light->off();
     }
 }

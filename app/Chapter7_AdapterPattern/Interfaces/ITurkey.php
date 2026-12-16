@@ -7,7 +7,7 @@ namespace App\Chapter7_AdapterPattern\Interfaces;
  */
 interface ITurkey
 {
-    public function gobble(): void;
+    public function gobble(): string;
 
-    public function fly(): void;
+    public function fly(): string;
 }

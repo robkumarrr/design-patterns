@@ -9,23 +9,23 @@ class StreamingPlayer
 {
     public string $name = 'Streaming Player';
 
-    public function on(): void
+    public function on(): string
     {
-        echo "{$this->name} on<br>";
+        return "{$this->name} on<br>";
     }
 
-    public function play(string $movie): void
+    public function play(string $movie): string
     {
-        echo "{$this->name} playing \"{$movie}\"<br>";
+        return "{$this->name} playing \"{$movie}\"<br>";
     }
 
-    public function stop(): void
+    public function stop(): string
     {
-        echo "{$this->name} stopped<br>";
+        return "{$this->name} stopped<br>";
     }
 
-    public function off(): void
+    public function off(): string
     {
-        echo "{$this->name} off<br>";
+        return "{$this->name} off<br>";
     }
 }
