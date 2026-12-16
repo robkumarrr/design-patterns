@@ -3,7 +3,6 @@
 namespace App\Chapter9_IteratorPattern\Models;
 
 use App\Chapter9_IteratorPattern\Interfaces\IIterator;
-use staabm\SideEffectsDetector\SideEffect;
 
 class Waitress
 {
