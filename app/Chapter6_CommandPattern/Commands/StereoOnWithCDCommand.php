@@ -14,15 +14,15 @@ class StereoOnWithCDCommand implements Command
         $this->stereo = $stereo;
     }
 
-    public function execute(): void
+    public function execute(): string
     {
-        $this->stereo->on();
-        $this->stereo->setCD();
-        $this->stereo->setVolume(11);
+        return $this->stereo->on()
+            .$this->stereo->setCD()
+            .$this->stereo->setVolume(11);
     }
 
-    public function undo(): void
+    public function undo(): string
     {
-        $this->stereo->off();
+        return $this->stereo->off();
     }
 }

@@ -11,23 +11,23 @@ class Stereo
         $this->location = $location;
     }
 
-    public function on(): void
+    public function on(): string
     {
-        echo $this->location . " Stereo is ON<br>";
+        return $this->location.' Stereo is ON<br>';
     }
 
-    public function off(): void
+    public function off(): string
     {
-        echo $this->location . " Stereo is OFF<br>";
+        return $this->location.' Stereo is OFF<br>';
     }
 
-    public function setCD(): void
+    public function setCD(): string
     {
-        echo $this->location . " Stereo is set for CD input<br>";
+        return $this->location.' Stereo is set for CD input<br>';
     }
 
-    public function setVolume(int $volume): void
+    public function setVolume(int $volume): string
     {
-        echo $this->location . " Stereo volume set to " . $volume . "<br>";
+        return $this->location.' Stereo volume set to '.$volume.'<br>';
     }
 }

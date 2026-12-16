@@ -11,13 +11,13 @@ class Light
         $this->location = $location;
     }
 
-    public function on(): void
+    public function on(): string
     {
-        echo $this->location . " Light is ON<br>";
+        return $this->location.' Light is ON<br>';
     }
 
-    public function off(): void
+    public function off(): string
     {
-        echo $this->location . " Light is OFF<br>";
+        return $this->location.' Light is OFF<br>';
     }
 }
